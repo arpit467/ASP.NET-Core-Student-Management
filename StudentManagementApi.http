@@ -1,0 +1,46 @@
+@HostAddress = http://localhost:5120
+
+### 1. Get all students (default page 1, size 10)
+GET {{HostAddress}}/api/students
+Accept: application/json
+
+### 2. Get students with pagination, search, filter, and sorting
+GET {{HostAddress}}/api/students?pageNumber=1&pageSize=5&search=Jane&course=Computer%20Science&sortBy=name&sortDescending=false
+Accept: application/json
+
+### 3. Get student by ID
+GET {{HostAddress}}/api/students/1
+Accept: application/json
+
+### 4. Create a new student
+POST {{HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "course": "Computer Science"
+}
+
+### 5. Attempt duplicate email creation (Expect 409 Conflict)
+POST {{HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Jane Duplicate",
+  "email": "jane.doe@example.com",
+  "course": "Mathematics"
+}
+
+### 6. Update student details
+PUT {{HostAddress}}/api/students/1
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "course": "Software Engineering"
+}
+
+### 7. Delete student by ID
+DELETE {{HostAddress}}/api/students/1
